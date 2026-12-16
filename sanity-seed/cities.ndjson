@@ -1,0 +1,24 @@
+{"_id": "ville-geneve", "_type": "ville", "nom": "Genève", "slug": {"_type": "slug", "current": "geneve"}}
+{"_id": "ville-lausanne", "_type": "ville", "nom": "Lausanne", "slug": {"_type": "slug", "current": "lausanne"}}
+{"_id": "ville-fribourg", "_type": "ville", "nom": "Fribourg", "slug": {"_type": "slug", "current": "fribourg"}}
+{"_id": "ville-neuchatel", "_type": "ville", "nom": "Neuchâtel", "slug": {"_type": "slug", "current": "neuchatel"}}
+{"_id": "ville-sion", "_type": "ville", "nom": "Sion", "slug": {"_type": "slug", "current": "sion"}}
+{"_id": "ville-la-chaux-de-fonds", "_type": "ville", "nom": "La Chaux-de-Fonds", "slug": {"_type": "slug", "current": "la-chaux-de-fonds"}}
+{"_id": "ville-yverdon-les-bains", "_type": "ville", "nom": "Yverdon-les-Bains", "slug": {"_type": "slug", "current": "yverdon-les-bains"}}
+{"_id": "ville-vernier", "_type": "ville", "nom": "Vernier", "slug": {"_type": "slug", "current": "vernier"}}
+{"_id": "ville-lancy", "_type": "ville", "nom": "Lancy", "slug": {"_type": "slug", "current": "lancy"}}
+{"_id": "ville-meyrin", "_type": "ville", "nom": "Meyrin", "slug": {"_type": "slug", "current": "meyrin"}}
+{"_id": "ville-carouge", "_type": "ville", "nom": "Carouge", "slug": {"_type": "slug", "current": "carouge"}}
+{"_id": "ville-onex", "_type": "ville", "nom": "Onex", "slug": {"_type": "slug", "current": "onex"}}
+{"_id": "ville-renens", "_type": "ville", "nom": "Renens", "slug": {"_type": "slug", "current": "renens"}}
+{"_id": "ville-nyon", "_type": "ville", "nom": "Nyon", "slug": {"_type": "slug", "current": "nyon"}}
+{"_id": "ville-montreux", "_type": "ville", "nom": "Montreux", "slug": {"_type": "slug", "current": "montreux"}}
+{"_id": "ville-vevey", "_type": "ville", "nom": "Vevey", "slug": {"_type": "slug", "current": "vevey"}}
+{"_id": "ville-pully", "_type": "ville", "nom": "Pully", "slug": {"_type": "slug", "current": "pully"}}
+{"_id": "ville-morges", "_type": "ville", "nom": "Morges", "slug": {"_type": "slug", "current": "morges"}}
+{"_id": "ville-martigny", "_type": "ville", "nom": "Martigny", "slug": {"_type": "slug", "current": "martigny"}}
+{"_id": "ville-monthey", "_type": "ville", "nom": "Monthey", "slug": {"_type": "slug", "current": "monthey"}}
+{"_id": "ville-bulle", "_type": "ville", "nom": "Bulle", "slug": {"_type": "slug", "current": "bulle"}}
+{"_id": "ville-delemont", "_type": "ville", "nom": "Delémont", "slug": {"_type": "slug", "current": "delemont"}}
+{"_id": "ville-versoix", "_type": "ville", "nom": "Versoix", "slug": {"_type": "slug", "current": "versoix"}}
+{"_id": "ville-prilly", "_type": "ville", "nom": "Prilly", "slug": {"_type": "slug", "current": "prilly"}}
