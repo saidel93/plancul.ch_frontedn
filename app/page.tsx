@@ -50,17 +50,18 @@ export default async function HomePage() {
   let uiTexts: any = {}
 
   try {
+    const noStore = { cache: 'no-store' as const }
     const [featuredProfiles, ui] = await Promise.all([
-  client.fetch(FEATURED_QUERY),
-  client.fetch(UI_TEXTS_QUERY),
-])
+      client.fetch(FEATURED_QUERY, {}, noStore),
+      client.fetch(UI_TEXTS_QUERY, {}, noStore),
+    ])
     uiTexts = ui || {}
 
     featured = featuredProfiles || []
 
     if (featured.length === 0) {
       const allProfiles: Profile[] =
-        await client.fetch(ALL_PROFILES_QUERY)
+        await client.fetch(ALL_PROFILES_QUERY, {}, noStore)
 
       featured = allProfiles || []
     }
