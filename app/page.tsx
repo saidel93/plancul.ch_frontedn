@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
     return {
       title:
         settings?.homeSeoTitle ??
-        'PlanCu.ch – Rencontres authentiques',
+        'Plancusuisse.com – Rencontres authentiques',
 
       description:
         settings?.homeSeoDescription ??
