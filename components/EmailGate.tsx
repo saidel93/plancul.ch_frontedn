@@ -28,7 +28,7 @@ export default function EmailGate({
         profileName,
         city,
         country,
-        website: 'plancu.ch',
+        website: 'Plancusuisse.com',
       }),
     })
 
