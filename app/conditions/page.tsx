@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: "Conditions d'utilisation – PlanCu.ch",
-  description: "Conditions générales d'utilisation du site PlanCu.ch. Règles d'accès, responsabilités et informations sur notre modèle d'affiliation.",
+  title: "Conditions d'utilisation – Plancusuisse.com",
+  description: "Conditions générales d'utilisation du site Plancusuisse.com. Règles d'accès, responsabilités et informations sur notre modèle d'affiliation.",
 }
 
 const s = (t: string, c: React.ReactNode) => (
@@ -27,11 +27,11 @@ export default function ConditionsPage() {
       <div style={{ maxWidth: 860, margin: '0 auto', padding: '0 20px 80px' }}>
 
         {s("1. Acceptation des conditions", <>
-          <p>En accédant à PlanCu.ch, vous acceptez pleinement et sans réserve les présentes conditions d'utilisation. Si vous n'acceptez pas ces conditions, veuillez ne pas utiliser ce site. Nous nous réservons le droit de modifier ces conditions à tout moment, avec ou sans préavis.</p>
+          <p>En accédant à Plancusuisse.com, vous acceptez pleinement et sans réserve les présentes conditions d'utilisation. Si vous n'acceptez pas ces conditions, veuillez ne pas utiliser ce site. Nous nous réservons le droit de modifier ces conditions à tout moment, avec ou sans préavis.</p>
         </>)}
 
         {s("2. Nature du service", <>
-          <p style={{ marginBottom: 10 }}>PlanCu.ch est un <strong style={{ color: 'white' }}>annuaire d'affiliation</strong> qui présente des profils à titre illustratif pour diriger les visiteurs vers des plateformes de rencontres partenaires. En tant qu'utilisateur, vous comprenez et acceptez que :</p>
+          <p style={{ marginBottom: 10 }}>Plancusuisse.com est un <strong style={{ color: 'white' }}>annuaire d'affiliation</strong> qui présente des profils à titre illustratif pour diriger les visiteurs vers des plateformes de rencontres partenaires. En tant qu'utilisateur, vous comprenez et acceptez que :</p>
           <ul style={{ paddingLeft: 20 }}>
             <li style={{ marginBottom: 6 }}>Ce site n'est <strong style={{ color: 'white' }}>pas</strong> une plateforme de rencontres directes.</li>
             <li style={{ marginBottom: 6 }}>Il n'existe <strong style={{ color: 'white' }}>aucun moyen de contacter directement</strong> les personnes présentées sur ce site.</li>
@@ -45,16 +45,16 @@ export default function ConditionsPage() {
         </>)}
 
         {s("4. Liens d'affiliation et rémunération", <>
-          <p style={{ marginBottom: 10 }}>Ce site contient des <strong style={{ color: 'white' }}>liens d'affiliation rémunérés</strong>. Lorsque vous cliquez sur le bouton d'un profil et effectuez une action qualifiante sur la plateforme partenaire (inscription, abonnement, etc.), PlanCu.ch perçoit une commission.</p>
+          <p style={{ marginBottom: 10 }}>Ce site contient des <strong style={{ color: 'white' }}>liens d'affiliation rémunérés</strong>. Lorsque vous cliquez sur le bouton d'un profil et effectuez une action qualifiante sur la plateforme partenaire (inscription, abonnement, etc.), Plancusuisse.com perçoit une commission.</p>
           <p>Cette rémunération ne génère aucun coût supplémentaire pour vous et n'influence pas l'objectivité de nos présentations. Tous les liens d'affiliation sont clairement signalés.</p>
         </>)}
 
         {s("5. Propriété intellectuelle", <>
-          <p>L'ensemble du contenu de ce site (textes, design, logos, code) est la propriété exclusive de PlanCu.ch ou de ses concédants de licence, et est protégé par les lois suisses et internationales sur la propriété intellectuelle. Toute reproduction, même partielle, est interdite sans autorisation écrite préalable.</p>
+          <p>L'ensemble du contenu de ce site (textes, design, logos, code) est la propriété exclusive de Plancusuisse.com ou de ses concédants de licence, et est protégé par les lois suisses et internationales sur la propriété intellectuelle. Toute reproduction, même partielle, est interdite sans autorisation écrite préalable.</p>
         </>)}
 
         {s("6. Limitation de responsabilité", <>
-          <p style={{ marginBottom: 10 }}>PlanCu.ch ne peut être tenu responsable :</p>
+          <p style={{ marginBottom: 10 }}>Plancusuisse.com ne peut être tenu responsable :</p>
           <ul style={{ paddingLeft: 20 }}>
             <li style={{ marginBottom: 6 }}>Du contenu, des services ou des pratiques des plateformes partenaires vers lesquelles vous êtes redirigé(e).</li>
             <li style={{ marginBottom: 6 }}>De toute perte ou dommage résultant de votre utilisation des plateformes partenaires.</li>
