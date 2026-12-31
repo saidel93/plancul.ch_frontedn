@@ -7,7 +7,7 @@ export default function Footer(_props: { dict?: Record<string, string> }) {
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 40, marginBottom: 36 }}>
           <div style={{ gridColumn: 'span 1' }}>
-            <div style={{ fontFamily: "'Playfair Display',serif", fontSize: '1.3rem', fontWeight: 700, background: 'linear-gradient(135deg,#fb7185,#e11d48)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', marginBottom: 12 }}>PlanCu.ch</div>
+            <div style={{ fontFamily: "'Playfair Display',serif", fontSize: '1.3rem', fontWeight: 700, background: 'linear-gradient(135deg,#fb7185,#e11d48)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', marginBottom: 12 }}>Plancusuisse.com</div>
             <p style={{ color: '#6b7280', fontSize: '.82rem', lineHeight: 1.7 }}>Annuaire de rencontres partenaires en Suisse romande. Site d&apos;affiliation pour adultes 18+.</p>
           </div>
           <div>
@@ -48,7 +48,7 @@ export default function Footer(_props: { dict?: Record<string, string> }) {
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, paddingTop: 16, borderTop: '1px solid rgba(255,255,255,.05)' }}>
           <span style={{ color: '#374151', fontSize: '.74rem' }}>
-            © {new Date().getFullYear()} PlanCu.ch — Site d&apos;affiliation. Pour adultes 18+.
+            © {new Date().getFullYear()} Plancusuisse.com— Site d&apos;affiliation. Pour adultes 18+.
           </span>
           <div style={{ display: 'flex', gap: 20 }}>
             {[
