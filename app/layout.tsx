@@ -8,8 +8,8 @@ import { buildDictionary } from '@/lib/i18n'
 
 export const metadata: Metadata = {
   title: {
-    default: 'PlanCu.ch – Rencontres authentiques en Suisse romande',
-    template: '%s | PlanCu.ch',
+    default: 'Plancusuisse.com – Rencontres authentiques en Suisse romande',
+    template: '%s | Plancusuisse.com',
   },
   description:
     'Des milliers de profils vérifiés à travers la Suisse romande. Trouvez votre partenaire idéal à Genève, Lausanne, Fribourg et partout en Suisse romande.',
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     'rencontres genève',
   ],
   openGraph: {
-    siteName: 'PlanCu.ch',
+    siteName: 'Plancusuisse.com',
     locale: 'fr_CH',
     type: 'website',
   },
