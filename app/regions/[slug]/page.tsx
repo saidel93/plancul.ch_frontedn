@@ -6,6 +6,8 @@ import {
   CITY_BY_SLUG_QUERY,
 } from '@/lib/sanity'
 import ProfileCard from '@/components/ProfileCard'
+import SeoText from '@/components/SeoText'
+import SeoRich from '@/components/SeoRich'
 import Link from 'next/link'
 import type { Profile, Ville, Categorie } from '@/lib/types'
 
@@ -268,17 +270,20 @@ export default async function RegionPage({
         {/* MAIN CONTENT */}
         <div>
           {/* TOP SEO TEXT */}
-          {city.topContent && (
+          {(city.topBlocks?.length || city.topContent) && (
             <div
               style={{
                 marginBottom: 40,
                 fontSize: '1rem',
                 lineHeight: 1.8,
                 color: '#cbd5e1',
-                whiteSpace: 'pre-wrap',
               }}
             >
-              {city.topContent}
+              {city.topBlocks?.length ? (
+                <SeoRich value={city.topBlocks} />
+              ) : (
+                <SeoText text={city.topContent} />
+              )}
             </div>
           )}
 
@@ -320,7 +325,7 @@ export default async function RegionPage({
           )}
 
           {/* BOTTOM SEO TEXT */}
-          {city.bottomContent && (
+          {(city.bottomBlocks?.length || city.bottomContent) && (
             <div
               style={{
                 marginTop: 60,
@@ -330,7 +335,6 @@ export default async function RegionPage({
                 fontSize: '1rem',
                 lineHeight: 1.9,
                 color: '#cbd5e1',
-                whiteSpace: 'pre-wrap',
               }}
             >
               <h2
@@ -342,7 +346,11 @@ export default async function RegionPage({
                 Rencontres à {city.nom}
               </h2>
 
-              {city.bottomContent}
+              {city.bottomBlocks?.length ? (
+                <SeoRich value={city.bottomBlocks} />
+              ) : (
+                <SeoText text={city.bottomContent} />
+              )}
             </div>
           )}
         </div>
