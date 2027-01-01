@@ -20,21 +20,31 @@ export default function EmailGate({
 
     setLoading(true)
 
-    await fetch('/api/lead', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        email,
-        profileName,
-        city,
-        country,
-        website: 'Plancusuisse.com',
-      }),
-    })
+    // Enregistrement de l'email en arrière-plan : le lien d'affiliation
+    // s'ouvre dans tous les cas, même si la sauvegarde échoue ou tarde.
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), 8000)
 
-    setTimeout(() => {
-      window.location.href = affiliateUrl
-    }, 2000)
+    try {
+      await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email,
+          profileName,
+          city,
+          country,
+          website: 'planculsuisse.com',
+        }),
+        signal: controller.signal,
+      })
+    } catch (err) {
+      console.error('Enregistrement de l\'email impossible :', err)
+    } finally {
+      clearTimeout(timer)
+    }
+
+    window.location.href = affiliateUrl
   }
 
   return (
