@@ -6,6 +6,8 @@ import {
   CAT_BY_SLUG_QUERY,
 } from '@/lib/sanity'
 import ProfileCard from '@/components/ProfileCard'
+import SeoText from '@/components/SeoText'
+import SeoRich from '@/components/SeoRich'
 import Link from 'next/link'
 import type { Profile, Ville, Categorie } from '@/lib/types'
 
@@ -192,17 +194,20 @@ export default async function CategoryPage({
         }}
       >
         {/* 🔥 TOP SEO CONTENT */}
-        {cat.topContent && (
+        {(cat.topBlocks?.length || cat.topContent) && (
           <div
             style={{
               marginBottom: 40,
               fontSize: '1rem',
               lineHeight: 1.8,
               color: '#cbd5e1',
-              whiteSpace: 'pre-wrap',
             }}
           >
-            {cat.topContent}
+            {cat.topBlocks?.length ? (
+              <SeoRich value={cat.topBlocks} />
+            ) : (
+              <SeoText text={cat.topContent} />
+            )}
           </div>
         )}
 
@@ -295,7 +300,7 @@ export default async function CategoryPage({
         )}
 
         {/* 🔥 BOTTOM SEO CONTENT */}
-        {cat.bottomContent && (
+        {(cat.bottomBlocks?.length || cat.bottomContent) && (
           <div
             style={{
               marginTop: 60,
@@ -305,13 +310,16 @@ export default async function CategoryPage({
               fontSize: '1rem',
               lineHeight: 1.9,
               color: '#cbd5e1',
-              whiteSpace: 'pre-wrap',
             }}
           >
             <h2 style={{ color: 'white', marginBottom: 16 }}>
               À propos de {cat.nom}
             </h2>
-            {cat.bottomContent}
+            {cat.bottomBlocks?.length ? (
+              <SeoRich value={cat.bottomBlocks} />
+            ) : (
+              <SeoText text={cat.bottomContent} />
+            )}
           </div>
         )}
       </div>
