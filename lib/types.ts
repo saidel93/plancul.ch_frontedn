@@ -11,7 +11,11 @@ export interface Ville {
 
   profileCount?: number
 
-  /* 🔥 SEO CONTENT BLOCKS */
+  /* 🔥 SEO CONTENT BLOCKS (éditeur riche) */
+  topBlocks?: any[]
+  bottomBlocks?: any[]
+
+  /* 🔥 ANCIEN TEXTE (sauvegarde) */
   topContent?: string
   bottomContent?: string
 
@@ -35,7 +39,11 @@ export interface Categorie {
   description?: string
   profileCount?: number
 
-  /* 🔥 SEO CONTENT BLOCKS */
+  /* 🔥 SEO CONTENT BLOCKS (éditeur riche) */
+  topBlocks?: any[]
+  bottomBlocks?: any[]
+
+  /* 🔥 ANCIEN TEXTE (sauvegarde) */
   topContent?: string
   bottomContent?: string
 
