@@ -34,7 +34,7 @@ export default function EmailGate({
           profileName,
           city,
           country,
-          website: 'planculsuisse.com',
+          website: 'plancusuisse.com',
         }),
         signal: controller.signal,
       })
