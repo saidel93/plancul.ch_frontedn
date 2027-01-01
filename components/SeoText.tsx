@@ -3,18 +3,17 @@ import Link from 'next/link'
 
 /**
  * Affiche un texte SEO écrit dans Sanity (topContent / bottomContent)
- * avec de vrais titres HTML.
+ * avec de vrais titres HTML et une mise en forme lisible.
  *
  * Repères à écrire dans Sanity (un par ligne) :
- *   ## Titre        → H2 (titre de section)
- *   ### Sous-titre  → H3 (sous-section)
- *   # Titre         → traité comme H2 (le H1 est réservé au titre de la page)
- *   - élément       → liste à puces
- *   **gras**        → texte en gras
- *   [texte](/categories/escort) → lien interne ou https://… externe
+ *   # Titre          → grand titre (affiché en très grand, balisé H2 pour garder un seul H1 par page)
+ *   ## Titre         → titre de section (H2)
+ *   ### Sous-titre   → sous-section (H3)
+ *   - élément        → liste à puces
+ *   **gras**         → texte en gras
+ *   [texte](/categories/relation-serieuse) → lien interne
+ *   [texte](https://…) → lien externe (ouvre un nouvel onglet)
  *   Une ligne vide sépare deux blocs. Une ligne simple = un paragraphe.
- *
- * Un texte sans repères reste affiché comme avant (un paragraphe par ligne).
  */
 
 type Props = {
@@ -23,6 +22,8 @@ type Props = {
 }
 
 const INLINE_SPLIT = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/
+
+const TITLE_FONT = "'Playfair Display', serif"
 
 function isSafeHref(href: string): boolean {
   return href.startsWith('/') || /^https?:\/\//.test(href) || href.startsWith('mailto:')
@@ -33,13 +34,18 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
     const key = `${keyPrefix}-${i}`
 
     const bold = part.match(/^\*\*([^*]+)\*\*$/)
-    if (bold) return <strong key={key}>{bold[1]}</strong>
+    if (bold) return <strong key={key} style={{ color: 'white' }}>{bold[1]}</strong>
 
     const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/)
     if (link) {
       const [, label, href] = link
       if (!isSafeHref(href)) return <React.Fragment key={key}>{label}</React.Fragment>
-      const style: React.CSSProperties = { color: '#fb7185', textDecoration: 'underline' }
+      const style: React.CSSProperties = {
+        color: '#fb7185',
+        textDecoration: 'underline',
+        textUnderlineOffset: 3,
+        fontWeight: 600,
+      }
       if (href.startsWith('/')) {
         return (
           <Link key={key} href={href} style={style}>
@@ -72,9 +78,9 @@ export default function SeoText({ text, style }: Props) {
     const id = counter++
     listItems = []
     blocks.push(
-      <ul key={`ul-${id}`} style={{ paddingLeft: 22, margin: '0 0 18px' }}>
+      <ul key={`ul-${id}`} style={{ paddingLeft: 24, margin: '0 0 20px' }}>
         {items.map((item, i) => (
-          <li key={i} style={{ marginBottom: 6 }}>
+          <li key={i} style={{ marginBottom: 8 }}>
             {renderInline(item, `li-${id}-${i}`)}
           </li>
         ))}
@@ -98,11 +104,19 @@ export default function SeoText({ text, style }: Props) {
 
     flushList()
 
+    // ### → sous-titre (H3)
     if (line.startsWith('### ')) {
       blocks.push(
         <h3
           key={`h3-${id}`}
-          style={{ color: '#f1f5f9', fontSize: '1.15rem', fontWeight: 700, lineHeight: 1.35, margin: '24px 0 10px' }}
+          style={{
+            color: '#f1f5f9',
+            fontFamily: TITLE_FONT,
+            fontSize: '1.3rem',
+            fontWeight: 700,
+            lineHeight: 1.3,
+            margin: '28px 0 10px',
+          }}
         >
           {renderInline(line.slice(4), `h3-${id}`)}
         </h3>
@@ -110,21 +124,48 @@ export default function SeoText({ text, style }: Props) {
       return
     }
 
-    if (line.startsWith('## ') || line.startsWith('# ')) {
-      const content = line.startsWith('## ') ? line.slice(3) : line.slice(2)
+    // ## → titre de section (H2)
+    if (line.startsWith('## ')) {
       blocks.push(
         <h2
           key={`h2-${id}`}
-          style={{ color: 'white', fontSize: '1.5rem', fontWeight: 700, lineHeight: 1.3, margin: '32px 0 12px' }}
+          style={{
+            color: 'white',
+            fontFamily: TITLE_FONT,
+            fontSize: '1.9rem',
+            fontWeight: 700,
+            lineHeight: 1.25,
+            margin: '40px 0 14px',
+          }}
         >
-          {renderInline(content, `h2-${id}`)}
+          {renderInline(line.slice(3), `h2-${id}`)}
+        </h2>
+      )
+      return
+    }
+
+    // # → grand titre, affiché comme un H1 mais balisé H2 (un seul H1 par page : celui de la page)
+    if (line.startsWith('# ')) {
+      blocks.push(
+        <h2
+          key={`big-${id}`}
+          style={{
+            color: 'white',
+            fontFamily: TITLE_FONT,
+            fontSize: 'clamp(2rem, 4.5vw, 2.8rem)',
+            fontWeight: 800,
+            lineHeight: 1.15,
+            margin: '8px 0 20px',
+          }}
+        >
+          {renderInline(line.slice(2), `big-${id}`)}
         </h2>
       )
       return
     }
 
     blocks.push(
-      <p key={`p-${id}`} style={{ margin: '0 0 14px' }}>
+      <p key={`p-${id}`} style={{ margin: '0 0 16px' }}>
         {renderInline(line, `p-${id}`)}
       </p>
     )
@@ -133,7 +174,7 @@ export default function SeoText({ text, style }: Props) {
   flushList()
 
   return (
-    <div style={{ fontSize: '1rem', lineHeight: 1.8, color: '#cbd5e1', ...style }}>
+    <div style={{ fontSize: '1.05rem', lineHeight: 1.8, color: '#cbd5e1', ...style }}>
       {blocks}
     </div>
   )
